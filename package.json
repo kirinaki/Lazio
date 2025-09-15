@@ -1,13 +1,13 @@
 {
   "name": "lazio",
   "version": "1.0.0",
-  "description": "",
+  "description": "Lazio is a TypeScript library for dynamic file importing, designed to simplify and optimize runtime file loading for web and server-side applications.",
   "license": "ISC",
   "author": "",
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^3.2.4",
