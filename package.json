@@ -1,0 +1,16 @@
+{
+  "name": "lazio",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no tests specified\" && exit 1"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.0",
+    "vite": "^7.1.5",
+    "vitest": "^3.2.4"
+  }
+}
