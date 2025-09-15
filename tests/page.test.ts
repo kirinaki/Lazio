@@ -3,7 +3,6 @@ import * as Component from '../src';
 
 describe('page', () => {
     it('ejecuta el callback si la ruta coincide', () => {
-        // Simula window.location.pathname
         Object.defineProperty(window, 'location', {
             value: {pathname: '/test'},
             writable: true,
@@ -40,6 +39,26 @@ describe('page', () => {
         });
         const callback = vi.fn();
         Component.page('/user/:id', callback);
+        expect(callback).not.toHaveBeenCalled();
+    })
+
+    it('should execute when the route is double dynamic', () => {
+        Object.defineProperty(window, 'location', {
+            value: {pathname: '/user/123/post/456'},
+            writable: true,
+        });
+        const callback = vi.fn();
+        Component.page('/user/:userId/post/:postId', callback);
+        expect(callback).toHaveBeenCalled();
+    });
+
+    it('should not execute when the double dynamic route does not match', () => {
+        Object.defineProperty(window, 'location', {
+            value: {pathname: '/user/123/post'},
+            writable: true,
+        });
+        const callback = vi.fn();
+        Component.page('/user/:userId/post/:postId', callback);
         expect(callback).not.toHaveBeenCalled();
     })
 
