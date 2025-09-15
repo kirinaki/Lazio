@@ -171,4 +171,91 @@ describe('visible', () => {
         expect(callback).not.toHaveBeenCalled();
         document.body.removeChild(div);
     });
+
+    it('should execute the callback when any element in the array becomes visible', () => {
+        const callback = vi.fn();
+        const div = document.createElement('div');
+        document.body.appendChild(div);
+        const target1 = document.createElement('div');
+        const target2 = document.createElement('div');
+        div.appendChild(target1);
+        div.appendChild(target2);
+        const observe = vi.fn();
+        const disconnect = vi.fn();
+        const instances: any[] = [];
+        (window as any).IntersectionObserver = vi.fn((cb) => {
+            const instance = {
+                observe,
+                disconnect,
+                trigger: (isIntersecting: boolean) => {
+                    cb([{isIntersecting}]);
+                },
+            };
+            instances.push(instance);
+            return instance;
+        });
+        Component.visible([target1, target2], callback);
+        expect(callback).not.toHaveBeenCalled();
+        instances[0].trigger(true); // target1 visible
+        expect(callback).toHaveBeenCalledTimes(1);
+        document.body.removeChild(div);
+    });
+
+    it('should not execute the callback if none of the array elements become visible', () => {
+        const callback = vi.fn();
+        const div = document.createElement('div');
+        document.body.appendChild(div);
+        const target1 = document.createElement('div');
+        const target2 = document.createElement('div');
+        div.appendChild(target1);
+        div.appendChild(target2);
+        const observe = vi.fn();
+        const disconnect = vi.fn();
+        const instances: any[] = [];
+        (window as any).IntersectionObserver = vi.fn((cb) => {
+            const instance = {
+                observe,
+                disconnect,
+                trigger: (isIntersecting: boolean) => {
+                    cb([{isIntersecting}]);
+                },
+            };
+            instances.push(instance);
+            return instance;
+        });
+        Component.visible([target1, target2], callback);
+        instances[0].trigger(false); // target1 not visible
+        instances[1].trigger(false); // target2 not visible
+        expect(callback).not.toHaveBeenCalled();
+        document.body.removeChild(div);
+    });
+
+    it('should only call callback once if multiple elements become visible', () => {
+        const callback = vi.fn();
+        const div = document.createElement('div');
+        document.body.appendChild(div);
+        const target1 = document.createElement('div');
+        const target2 = document.createElement('div');
+        div.appendChild(target1);
+        div.appendChild(target2);
+        const observe = vi.fn();
+        const disconnect = vi.fn();
+        const instances: any[] = [];
+        (window as any).IntersectionObserver = vi.fn((cb) => {
+            const instance = {
+                observe,
+                disconnect,
+                trigger: (isIntersecting: boolean) => {
+                    cb([{isIntersecting}]);
+                },
+            };
+            instances.push(instance);
+            return instance;
+        });
+        Component.visible([target1, target2], callback);
+        instances[0].trigger(true); // target1 visible
+        instances[1].trigger(true); // target2 visible
+        expect(callback).toHaveBeenCalledTimes(1);
+        document.body.removeChild(div);
+    });
 });
