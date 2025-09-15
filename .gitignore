@@ -360,3 +360,4 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/intellij+all,visualstudiocode,sublimetext,notepadpp,windows,macos,linux,node
+/.github/copilot-instructions.md
