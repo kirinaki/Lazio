@@ -71,5 +71,35 @@ describe('page', () => {
         Component.page('/admin/*', callback);
         expect(callback).toHaveBeenCalled();
     });
+
+    it('should not execute when the grouping route does not match', () => {
+        Object.defineProperty(window, 'location', {
+            value: {pathname: '/user/dashboard'},
+            writable: true,
+        });
+        const callback = vi.fn();
+        Component.page('/admin/*', callback);
+        expect(callback).not.toHaveBeenCalled();
+    })
+
+    it('should execute when pass multiple paths in argument', () => {
+        Object.defineProperty(window, 'location', {
+            value: {pathname: '/admin/settings'},
+            writable: true,
+        });
+        const callback = vi.fn();
+        Component.page(['/admin/*', '/user/*', '/guest/*'], callback);
+        expect(callback).toHaveBeenCalled();
+    });
+
+    it('should not execute when none of the multiple paths match', () => {
+        Object.defineProperty(window, 'location', {
+            value: {pathname: '/unknown/path'},
+            writable: true,
+        });
+        const callback = vi.fn();
+        Component.page(['/admin/*', '/user/*', '/guest/*'], callback);
+        expect(callback).not.toHaveBeenCalled();
+    })
 });
 
