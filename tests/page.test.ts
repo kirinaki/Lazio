@@ -62,5 +62,14 @@ describe('page', () => {
         expect(callback).not.toHaveBeenCalled();
     })
 
+    it('should grouping paths', () => {
+        Object.defineProperty(window, 'location', {
+            value: {pathname: '/admin/dashboard'},
+            writable: true,
+        });
+        const callback = vi.fn();
+        Component.page('/admin/*', callback);
+        expect(callback).toHaveBeenCalled();
+    });
 });
 
