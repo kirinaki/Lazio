@@ -2,7 +2,7 @@ import {describe, expect, it, vi} from 'vitest';
 import * as Component from '../src';
 
 describe('page', () => {
-    it('ejecuta el callback si la ruta coincide', () => {
+    it('executes the callback when the route matches', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/test'},
             writable: true,
@@ -12,7 +12,7 @@ describe('page', () => {
         expect(callback).toHaveBeenCalled();
     });
 
-    it('no ejecuta el callback si la ruta no coincide', () => {
+    it('does not execute the callback when the route does not match', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/other'},
             writable: true,
@@ -22,7 +22,7 @@ describe('page', () => {
         expect(callback).not.toHaveBeenCalled();
     });
 
-    it('should execute when the route is dynamic', () => {
+    it('executes the callback for dynamic route', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/user/123'},
             writable: true,
@@ -32,7 +32,7 @@ describe('page', () => {
         expect(callback).toHaveBeenCalled();
     });
 
-    it('should not execute when the dynamic route does not match', () => {
+    it('does not execute the callback for unmatched dynamic route', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/user'},
             writable: true,
@@ -42,7 +42,7 @@ describe('page', () => {
         expect(callback).not.toHaveBeenCalled();
     })
 
-    it('should execute when the route is double dynamic', () => {
+    it('executes the callback for double dynamic route', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/user/123/post/456'},
             writable: true,
@@ -52,7 +52,7 @@ describe('page', () => {
         expect(callback).toHaveBeenCalled();
     });
 
-    it('should not execute when the double dynamic route does not match', () => {
+    it('does not execute the callback for unmatched double dynamic route', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/user/123/post'},
             writable: true,
@@ -62,7 +62,7 @@ describe('page', () => {
         expect(callback).not.toHaveBeenCalled();
     })
 
-    it('should grouping paths', () => {
+    it('executes the callback for grouped paths', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/admin/dashboard'},
             writable: true,
@@ -72,7 +72,7 @@ describe('page', () => {
         expect(callback).toHaveBeenCalled();
     });
 
-    it('should not execute when the grouping route does not match', () => {
+    it('does not execute the callback for unmatched grouped route', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/user/dashboard'},
             writable: true,
@@ -82,7 +82,7 @@ describe('page', () => {
         expect(callback).not.toHaveBeenCalled();
     })
 
-    it('should execute when pass multiple paths in argument', () => {
+    it('executes the callback when any of multiple paths match', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/admin/settings'},
             writable: true,
@@ -92,7 +92,7 @@ describe('page', () => {
         expect(callback).toHaveBeenCalled();
     });
 
-    it('should not execute when none of the multiple paths match', () => {
+    it('does not execute the callback when none of the multiple paths match', () => {
         Object.defineProperty(window, 'location', {
             value: {pathname: '/unknown/path'},
             writable: true,
@@ -102,4 +102,3 @@ describe('page', () => {
         expect(callback).not.toHaveBeenCalled();
     })
 });
-
